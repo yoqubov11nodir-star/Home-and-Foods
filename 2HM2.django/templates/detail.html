@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Detail</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f6f6f6; }
+        .container { max-width: 900px; margin: 40px auto; }
+        .card { background:#fff; padding:20px; border-radius:8px; box-shadow:0 0 10px rgba(0,0,0,0.1); }
+        .btn { padding:10px 15px; border:none; background:#007BFF; color:#fff; border-radius:5px; cursor:pointer; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <h1>{{ food.food_name }}</h1>
+        <p><b>Price:</b> ${{ food.price }}</p>
+        <p>{{ food.desc }}</p>
+        <a class="btn" href="{% url 'index' %}">Back to List</a>
+    </div>
+</div>
+</body>
+</html>

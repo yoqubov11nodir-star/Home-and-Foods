@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ home.title }}{% endblock %}
+
+{% block content %}
+
+<h2>{{ home.title }}</h2>
+
+<p>📍 Hudud: {{ home.region }}</p>
+<p>📐 Hajmi: {{ home.size }} m²</p>
+<p>💰 Narxi: {{ home.price }}$</p>
+<p>📄 Tavsif: {{ home.desc }}</p>
+
+<a href="{% url 'update' home.id %}" class="btn btn-warning">Tahrirlash</a>
+
+<form action="{% url 'delete' home.id %}" method="post" style="display:inline;">
+    {% csrf_token %}
+    <button class="btn btn-danger">O‘chirish</button>
+</form>
+
+<a href="{% url 'index' %}" class="btn btn-secondary">Orqaga</a>
+
+{% endblock %}

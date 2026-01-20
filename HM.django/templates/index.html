@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Uylar ro‘yxati{% endblock %}
+
+{% block content %}
+
+<h2>Uylar ro‘yxati</h2>
+
+<div class="row">
+    {% for home in homes %}
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">{{ home.title }}</h5>
+                    <p class="card-text">
+                        📍 Hudud: {{ home.region }} <br>
+                        📐 Hajmi: {{ home.size }} m² <br>
+                        💰 Narxi: {{ home.price }}$
+                    </p>
+                    <a href="{% url 'detail' home.id %}" class="btn btn-primary">Ko‘rish</a>
+                    <a href="{% url 'update' home.id %}" class="btn btn-warning">Tahrirlash</a>
+
+                    <form action="{% url 'delete' home.id %}" method="post" style="display:inline;">
+                        {% csrf_token %}
+                        <button class="btn btn-danger">O‘chirish</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p>Hozircha uylar yo‘q.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

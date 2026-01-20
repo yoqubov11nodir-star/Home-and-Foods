@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Yangi uy qo‘shish{% endblock %}
+
+{% block content %}
+
+<h2>Yangi uy qo‘shish</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label class="form-label">Nomi</label>
+        <input type="text" name="title" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Hudud</label>
+        <input type="text" name="region" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Hajmi (m²)</label>
+        <input type="number" name="size" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Narxi ($)</label>
+        <input type="number" name="price" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Tavsif</label>
+        <textarea name="desc" class="form-control" rows="4"></textarea>
+    </div>
+
+    <button class="btn btn-success" type="submit">Saqlash</button>
+    <a href="{% url 'index' %}" class="btn btn-secondary">Orqaga</a>
+</form>
+
+{% endblock %}
